@@ -14,16 +14,5 @@ public class AbstractDeliveryApplication {
         SpringApplication.run(AbstractDeliveryApplication.class, args);
     }
 
-    @Bean
-    public WebMvcConfigurer corsConfigurer() {
-        return new WebMvcConfigurer() {
-            @Override
-            public void addCorsMappings(CorsRegistry registry) {
-                // Allows cross-origin requests from any Vercel/localhost frontend
-                registry.addMapping("/**")
-                        .allowedOrigins("*")
-                        .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS");
-            }
-        };
-    }
+
 }
